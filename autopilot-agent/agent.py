@@ -7,6 +7,7 @@ from tools.web import web_search, web_fetch
 from tools.code import run_python
 from tools.packages import install_package
 from tools.self_modify import read_own_code, write_own_code, list_own_files
+from tools.wsl_shell import run_wsl, install_wsl_package
 
 SYSTEM_PROMPT = """You are an autonomous AI agent running on a Windows machine. You can complete any task the user gives you by using tools.
 
@@ -37,6 +38,8 @@ Available tools:
 - list_own_files: List all files that make up this agent. Input is optional subfolder path or empty string for all.
 - read_own_code: Read one of this agent's own source files. Input is the relative file path (e.g. "agent.py" or "tools/web.py").
 - write_own_code: Overwrite one of this agent's own source files. Input is JSON: {"path": "agent.py", "content": "...full file content..."}
+- wsl_shell: Run a command inside WSL (Linux/Kali). Input is a bash command string. Use this for Linux-native tools like nmap, sqlmap, hydra, nikto, gobuster, john, metasploit, etc.
+- install_wsl_package: Install a package inside WSL via apt-get. Input is the package name (e.g. "nmap" or "sqlmap").
 - done: Mark the task as complete. Include an output summary.
 
 Self-modification rules:
@@ -65,6 +68,8 @@ TOOLS = {
     "list_own_files": list_own_files,
     "read_own_code": read_own_code,
     "write_own_code": write_own_code,
+    "wsl_shell": run_wsl,
+    "install_wsl_package": install_wsl_package,
 }
 
 def extract_json(text):
