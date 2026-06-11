@@ -1,4 +1,4 @@
-MODEL = "dolphin-mixtral"
+MODEL = "fable:5"
 MAX_STEPS = 30
 OLLAMA_URL = "http://localhost:11434"
 
