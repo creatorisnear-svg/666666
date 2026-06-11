@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Cza6eYSOlSrKe8HXjhNh9"
+uri = "file://autopilot-agent.zip"
+type = "unspecified"
+title = "AI Autopilot Agent"
