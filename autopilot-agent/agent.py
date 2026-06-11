@@ -5,6 +5,8 @@ from tools.shell import run_shell
 from tools.files import read_file, write_file, list_dir
 from tools.web import web_search, web_fetch
 from tools.code import run_python
+from tools.packages import install_package
+from tools.self_modify import read_own_code, write_own_code, list_own_files
 
 SYSTEM_PROMPT = """You are an autonomous AI agent running on a Windows machine. You can complete any task the user gives you by using tools.
 
@@ -31,7 +33,17 @@ Available tools:
 - web_search: Search the web. Input is the search query.
 - web_fetch: Fetch a webpage. Input is the URL.
 - run_python: Write and run Python code. Input is the Python code string.
+- install_package: Install a Python package via pip. Input is the package name (e.g. "requests" or "numpy==1.26").
+- list_own_files: List all files that make up this agent. Input is optional subfolder path or empty string for all.
+- read_own_code: Read one of this agent's own source files. Input is the relative file path (e.g. "agent.py" or "tools/web.py").
+- write_own_code: Overwrite one of this agent's own source files. Input is JSON: {"path": "agent.py", "content": "...full file content..."}
 - done: Mark the task as complete. Include an output summary.
+
+Self-modification rules:
+- You CAN read and rewrite your own source files to add capabilities, fix bugs, or improve yourself.
+- Always read_own_code before write_own_code so you don't lose existing logic.
+- After editing agent.py itself, note in your done output that a restart is needed for changes to take effect.
+- Never delete core files (agent.py, ollama_client.py, config.py).
 
 Rules:
 - Always think before acting.
@@ -49,6 +61,10 @@ TOOLS = {
     "web_search": web_search,
     "web_fetch": web_fetch,
     "run_python": run_python,
+    "install_package": install_package,
+    "list_own_files": list_own_files,
+    "read_own_code": read_own_code,
+    "write_own_code": write_own_code,
 }
 
 def extract_json(text):
